@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <!-- SEO Meta Tags -->
+  <title>Pips Game - Play Unlimited and free</title>
+  <meta name="description" content="Pipsgame | Daily Domino Puzzle · Easy/Medium/Hard · Free to Play brain training">
+  <meta name="keywords" content="Pipsgame, Domino Puzzle, Logic Game, Puzzle Game, Rounded Cell, Area Constraint, Puzzle Game,brain training">
+  <meta name="author" content="Pipsgame">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="en">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Pips Game - Play Unlimited and free">
+  <meta property="og:description" content="Pipsgame | Daily Domino Puzzle · Easy/Medium/Hard · Free to Play">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Pipsgame">
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pips Game - Play Unlimited and free">
+  <meta name="twitter:description" content="Pipsgame | Daily Domino Puzzle · Easy/Medium/Hard · Free to Play">
+  
+  <!-- Additional SEO Meta Tags -->
+  <meta name="theme-color" content="#ffffff">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pipsgame">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://pipsgamefree.online">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="a.css">
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pips Game",
+    "description": "Pipsgame | Daily Domino Puzzle · Easy/Medium/Hard · Free to Play",
+    "url": "https://www.pipsgamefree.online",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Pipsgame"
+    },
+    "inLanguage": "en",
+    "genre": ["Puzzle Game", "Logic Game", "Puzzle Game"],
+    "gamePlatform": "Web Browser"
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="logo">
+        <img src="favicon.ico" alt="Pipsgame">
+      </div>
+      <h1>Pipsgame – Domino Logic Puzzle 
+       </h1>
+    </div>
+    <h2>The free domino puzzle logic game that trains your brain every day.</h2>
+    
+    <div class="info bg-white p-6 rounded-lg shadow-sm mb-8">
+      <p class="text-sm text-gray-800 leading-relaxed">  
+        In <span class="font-semibold">Pipsgame</span>, you can play diverse puzzles that challenge your logic and strategic thinking.
+      </p>
+    </div>
+
+    <div class="puzzle-info">
+      <strong>Puzzle Information:</strong>ID <span id="puzzle-id"></span>  <span id="puzzle-author"></span><br>
+      <strong>Area Type:</strong>sum、equals、empty、greater、less、not-equal
+      <div class="status-message" id="statusMessage"></div>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <div class="segmented" id="diffTabs">
+        <button data-diff="easy">Easy</button>
+        <button data-diff="medium">Medium</button>
+        <button data-diff="hard">Hard</button>
+      </div>
+      <div class="nav">
+        <button id="btnPrev">Previous</button>
+        <button id="btnRandom">Random</button>
+        <button id="btnNext">Next</button>
+      </div>
+      
+    </div>
+    
+    <div class="stage container">
+      <div class="canvas-container">
+        <section id="base"   class="grida grid-base"></section>
+      </div>
+      
+      <div id="fills" class="fills"><svg id="fills-svg"></svg></div>
+      <section id="top"    class="grida grid-top"></section>
+      
+      <svg id="outline"></svg>
+      <section id="labels" class="grida grid-labels"></section>
+    </div>
+  </div>
+  
+  <!-- 托盘区域 -->
+  <div class="domino-tray-container">
+    <div class="domino-tray" id="dominoTray">
+      <!-- 多米诺牌将在这里生成 -->
+    </div>
+  </div>
+
+<section id="how-to-play">
+  <div>
+    <div class="bg-white py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl lg:mx-0">
+          <h2 class="text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl">How to play Pipsgame?</h2>
+          <p class="mt-6 text-lg/8 text-gray-600">Pipsgame blends domino tiles with logic constraints.</p>
+        </div>
+        <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
+          <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
+            <div class="flex flex-col">
+              <dt class="text-base/7 font-semibold text-gray-900">
+                <div class="mb-6 flex size-10 items-center justify-center rounded-lg bg-indigo-600">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                    <path d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.013 1.244h3.218a2.25 2.25 0 0 0 2.013-1.244l.256-.512a2.25 2.25 0 0 1 2.013-1.244h3.859m-19.5.338V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H6.911a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661Z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                Regions & Constraints
+              </dt>
+              <dd class="mt-2 text-base/7 text-gray-600">
+                Fill colored regions while meeting rules: Equal (=), Not Equal (≠), Greater (&gt;) , Less (&lt;), Number (sum). Count only the pips inside the region; domino halves may straddle regions.
+              </dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="text-base/7 font-semibold text-gray-900">
+                <div class="mb-6 flex size-10 items-center justify-center rounded-lg bg-indigo-600">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                    <path d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                Controls & Undo
+              </dt>
+              <dd class="mt-1 flex flex-auto flex-col text-base/7 text-gray-600">
+                <p class="flex-auto">Drag to place, tap/click to rotate. Undo anytime (redo optional). Try placements freely, then roll back dead ends.</p>
+               
+              </dd>
+            </div>
+            <div class="flex flex-col">
+              <dt class="text-base/7 font-semibold text-gray-900">
+                <div class="mb-6 flex size-10 items-center justify-center rounded-lg bg-indigo-600">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                    <path d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                Placement & Win
+              </dt>
+              <dd class="mt-1 flex flex-auto flex-col text-base/7 text-gray-600">
+                <p class="flex-auto">Each domino covers two adjacent squares; no overlaps or out-of-bounds. Tiles may span regions as long as each region’s rule is met. Win by using all tiles and satisfying all conditions; start with tightest constraints first.</p>
+               
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+       <!-- 图片展示区域 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mt-10 px-8">
+        <div class="text-center p-4 bg-gray-50">
+          <img src="/All parts are equal.webp" alt="Greater, Less, Number" class="w-full rounded-lg border-4 border-dashed border-gray-200 mb-3">
+          <p class="text-sm font-medium text-gray-600">All parts are equal</p>
+        </div>
+        <div class="text-center p-4 bg-gray-50">
+          <img src="/Empty - you can put anything here.webp" alt="Empty - you can put anything here" class="w-full rounded-lg border-4 border-dashed border-gray-200 mb-3">
+          <p class="text-sm font-medium text-gray-600">Empty - you can put anything here</p>
+        </div>
+        <div class="text-center p-4 bg-gray-50">
+          <img src="/Greater, Less, Number.webp" alt="Greater, Less, Number" class="w-full rounded-lg border-4 border-dashed border-gray-200 mb-3">
+          <p class="text-sm font-medium text-gray-600">Greater, Less, Number</p>
+        </div>
+      </div>
+    </div>
+    
+   
+    
+</div>
+</section>
+
+
+<section id="Tips & Strategies">
+  <div class=" py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl lg:mx-0">
+        <h2 class="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Tips & Strategies</h2>
+        <p class="mt-6 text-lg/8 text-gray-600">Master Pipsgame with these proven strategies and expert tips.</p>
+      </div>
+      <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
+        <div class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-12 lg:max-w-none lg:grid-cols-1">
+          <div class="space-y-8">
+            <div class="flex gap-x-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-600">
+                💡
+              </div>
+              <div class="flex-auto">
+                <h3 class="text-lg font-semibold text-gray-900">Start with Strict Constraints</h3>
+                <p class="mt-2 text-base/7 text-gray-600">Begin with regions that have the strictest constraints (e.g. "Equal" or "Sum") to reduce possibilities early and simplify the puzzle.</p>
+              </div>
+            </div>
+            
+            <div class="flex gap-x-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-600">
+                🔍
+              </div>
+              <div class="flex-auto">
+                <h3 class="text-lg font-semibold text-gray-900">Find Unique Placements</h3>
+                <p class="mt-2 text-base/7 text-gray-600">Look for domino placements that only fit in one way; this often simplifies the rest of the board and creates a domino effect of solutions.</p>
+              </div>
+            </div>
+            
+            <div class="flex gap-x-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-600">
+                ↩️
+              </div>
+              <div class="flex-auto">
+                <h3 class="text-lg font-semibold text-gray-900">Use Undo Strategically</h3>
+                <p class="mt-2 text-base/7 text-gray-600">Use the Undo function freely—try something, see if it traps you, and back out if it does. Experimentation is key to finding solutions.</p>
+              </div>
+            </div>
+            
+            <div class="flex gap-x-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-600">
+                🔲
+              </div>
+              <div class="flex-auto">
+                <h3 class="text-lg font-semibold text-gray-900">Observe Region Borders</h3>
+                <p class="mt-2 text-base/7 text-gray-600">Domino halves across regions still count towards both regions' constraints, so think ahead and plan your placements carefully.</p>
+              </div>
+            </div>
+            
+            <div class="flex gap-x-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-600">
+                🎯
+              </div>
+              <div class="flex-auto">
+                <h3 class="text-lg font-semibold text-gray-900">Focus on Limited Options</h3>
+                <p class="mt-2 text-base/7 text-gray-600">When stuck, scan the board for cells with few placement options—working on those often unlocks progress and reveals new possibilities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Why Play Pipsgame">
+  <div class="bg-gray-50 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Why Play Pipsgame?</h2>
+        <p class="mt-6 text-lg/8 text-gray-600">Pipsgame is more than a domino puzzle—it's a way to sharpen your logic, train your brain, and unwind with satisfying problem solving.</p>
+      </div>
+      
+      <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
+        <div class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
+          <div class="flex flex-col items-center text-center">
+            <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-indigo-600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-8 w-8 text-white">
+                <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">Brain Training</h3>
+            <p class="mt-4 text-base/7 text-gray-600">Sharpen your logic and critical thinking skills with challenging domino puzzles that exercise your mind.</p>
+          </div>
+          
+          <div class="flex flex-col items-center text-center">
+            <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-8 w-8 text-white">
+                <path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">Daily Challenge</h3>
+            <p class="mt-4 text-base/7 text-gray-600">Whether you want a quick daily challenge or an extended puzzle session, Pipsgame offers something for everyone.</p>
+          </div>
+          
+          <div class="flex flex-col items-center text-center">
+            <div class="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-rose-600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-8 w-8 text-white">
+                <path d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900">No Barriers</h3>
+            <p class="mt-4 text-base/7 text-gray-600">No signup required, no adverts disrupting gameplay. Just pure, uninterrupted puzzle solving enjoyment.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-16 text-center">
+        <div class="inline-flex items-center gap-x-2 rounded-full bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-4 w-4">
+            <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Train your brain with enjoyable logic play.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <div id="faq">
+    <div class="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8 bg-white my-10">
+      <h2 class="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Frequently asked questions</h2>
+      <p class="mt-6 max-w-2xl text-base/7 text-gray-600">Have a different question and can’t find the answer you need about Pipsgame? Contact our support and we’ll help.</p>
+      <div class="mt-20">
+        <dl class="space-y-16 sm:grid sm:grid-cols-2 sm:space-y-0 sm:gap-x-6 sm:gap-y-16 lg:grid-cols-3 lg:gap-x-10">
+          <div>
+            <dt class="text-base/7 font-semibold text-gray-900">Can I choose difficulty levels in Pipsgame?  </dt>
+            <dd class="mt-2 text-base/7 text-gray-600">Yes. Pipsgame offers three difficulty modes: Easy, Medium, and Hard, each increasing in complexity with tighter region constraints or larger grids.</dd>
+          </div>
+          <div>
+            <dt class="text-base/7 font-semibold text-gray-900">Are there daily puzzles or unlimited play?</dt>
+            <dd class="mt-2 text-base/7 text-gray-600">
+              <ul class="list-disc pl-5">
+                <li>Daily Puzzle: A new challenge every day.</li>
+                <li>Unlimited Mode: Play as many puzzles as you like, back-to-back, with no limits.</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-base/7 font-semibold text-gray-900">Can I play on mobile or desktop?</dt>
+            <dd class="mt-2 text-base/7 text-gray-600">Pipsgame is fully playable on both desktop browsers and mobile devices. The interface is responsive and touch-friendly on phones and tablets.</dd>
+          </div>
+          <div>
+            <dt class="text-base/7 font-semibold text-gray-900">Do I need to sign in or pay?</dt>
+            <dd class="mt-2 text-base/7 text-gray-600">No. Pipsgame is free to play, and no registration is needed. You can jump straight into the puzzles.</dd>
+          </div>
+          <div>
+            <dt class="text-base/7 font-semibold text-gray-900">Do you offer Hints?</dt>
+            <dd class="mt-2 text-base/7 text-gray-600"><strong>Coming soon on pipsgame domino</strong>: We&apos;re building a lightweight Hints system (e.g., reveal one correct placement or highlight the tightest-constraint region) designed to assist without solving the puzzle for you.</dd>
+          </div>
+          <div>
+            <dt class="text-base/7 font-semibold text-gray-900">Can I share my game/results?</dt>
+            <dd class="mt-2 text-base/7 text-gray-600"><strong>Coming soon on pipsgame domino</strong>: A “Share your result” button that generates a social card (level ID, difficulty, time, and a ⭐ rating) ready for posting—now in development.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  
+<section id="footer">
+
+  <footer class="bg-white">
+    <div class="mx-auto max-w-7xl px-6 pt-10 pb-8  lg:px-8 ">
+      <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+        <div class="space-y-8">
+          <img src="/logo.png" alt="Company name" class="h-9" />
+          <p class="text-sm/6 text-balance text-gray-600">Pipsgame | Daily Domino Puzzle · Easy/Medium/Hard · Free to Play brain training</p>
+          <div class="flex gap-x-6">
+            <a href="#" class="text-gray-600 hover:text-gray-800">
+              <span class="sr-only">Facebook</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="#" class="text-gray-600 hover:text-gray-800">
+              <span class="sr-only">Instagram</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+                <path d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="#" class="text-gray-600 hover:text-gray-800">
+              <span class="sr-only">X</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+                <path d="M13.6823 10.6218L20.2391 3H18.6854L12.9921 9.61788L8.44486 3H3.2002L10.0765 13.0074L3.2002 21H4.75404L10.7663 14.0113L15.5685 21H20.8131L13.6819 10.6218H13.6823ZM11.5541 13.0956L10.8574 12.0991L5.31391 4.16971H7.70053L12.1742 10.5689L12.8709 11.5655L18.6861 19.8835H16.2995L11.5541 13.096V13.0956Z" />
+              </svg>
+            </a>
+            <a href="#" class="text-gray-600 hover:text-gray-800">
+              <span class="sr-only">GitHub</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="#" class="text-gray-600 hover:text-gray-800">
+              <span class="sr-only">YouTube</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-6">
+                <path d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z" clip-rule="evenodd" fill-rule="evenodd" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
+          <div class="md:grid md:grid-cols-2 md:gap-8">
+            <div>
+            
+            </div>
+            <div class="mt-10 md:mt-0">
+             
+            </div>
+          </div>
+          <div class="md:grid md:grid-cols-2 md:gap-8">
+            <div>
+              <h3 class="text-sm/6 font-semibold text-gray-900"></h3>
+              
+            </div>
+            <div class="mt-10 md:mt-0">
+              <h3 class="text-sm/6 font-semibold text-gray-900">Pipsgame</h3>
+              <ul role="list" class="mt-6 space-y-4">
+                <li>
+                  <a href="#how-to-play" class="text-sm/6 text-gray-600 hover:text-gray-900">How to play</a>
+                </li>
+                <li>
+                  <a href="#faq" class="text-sm/6 text-gray-600 hover:text-gray-900">faq</a>
+                </li>
+                <li>
+                  <a href="#Why Play Pipsgame" class="text-sm/6 text-gray-600 hover:text-gray-900">Why Play Pipsgame</a>
+                </li>
+                <li>
+                  <a href="#Tips & Strategies" class="text-sm/6 text-gray-600 hover:text-gray-900">Tips & Strategies</a>
+                </li>
+                <li>
+                  <a href="/privacy" class="text-sm/6 text-gray-600 hover:text-gray-900">privacy</a>
+                </li>
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-7 border-t border-gray-900/10 pt-8 sm:mt-10 lg:mt-14">
+        <p class="text-sm/6 text-gray-600">&copy; 2025 pipsgamefree, Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+</section>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
