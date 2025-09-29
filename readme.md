@@ -1,6 +1,8 @@
-# Pipsgame – Domino Logic Puzzle
+# Pips Game – Domino Logic Puzzle
 
-**Pipsgame** is a free domino puzzle logic game that challenges your brain with diverse puzzles and strategic thinking. Whether you're looking for a quick mental workout or an extended problem-solving session, Pipsgame offers something for everyone.
+**Website:** [pipsgamefree.online](https://pipsgamefree.online)
+
+**Pips game** is a free domino puzzle logic game that challenges your brain with diverse puzzles and strategic thinking. Whether you're looking for a quick mental workout or an extended problem-solving session, Pipsgame offers something for everyone.
 
 ## Features
 
